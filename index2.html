@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funwave Foods | Frozen potato snacks manufacturer and exporter</title>
+<meta name="description" content="Funwave Foods makes frozen French fries, hash browns, patties and potato snacks in Morbi, Gujarat, for restaurants, retailers and distributors worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --red:#D7262E;        /* Funwave red, slightly deepened for text contrast */
+  --red-dark:#A9161D;
+  --gold:#F6B92B;       /* fry gold, used sparingly */
+  --ink:#1F1A1B;        /* warm charcoal */
+  --muted:#5F5759;
+  --line:#E6E1DF;
+  --paper:#FFFFFF;
+  --mist:#F4F2F1;       /* neutral light grey */
+  --head:"Archivo", system-ui, sans-serif;
+  --body:"Public Sans", system-ui, sans-serif;
+  --s0:1.0625rem; --s1:1.25rem; --s2:1.6rem; --s3:2.2rem;
+  --s4:clamp(2.2rem,4.2vw,3.4rem); --s5:clamp(2.6rem,5.6vw,4.8rem);
+  --wrap:min(1220px, 100% - 3rem);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--body);font-size:var(--s0);line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-stretch:85%;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;color:var(--red);font-size:.98rem;margin-bottom:1rem}
+.kicker::before{content:"";width:28px;height:3px;background:currentColor;border-radius:2px}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--body);font-weight:600;font-size:1rem;padding:.9rem 1.5rem;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:var(--mist);border-color:var(--mist)}
+.btn.outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.outline:hover{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- header ---------- */
+.site-head{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, box-shadow .3s}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:84px}
+.site-head .logo img{width:128px}
+.site-head nav{display:flex;align-items:center;gap:2rem}
+.site-head nav a:not(.btn){text-decoration:none;font-weight:500;color:#fff;position:relative}
+.site-head nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--gold);transition:right .25s}
+.site-head nav a:not(.btn):hover::after{right:0}
+.site-head.solid{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
+.site-head.solid nav a:not(.btn){color:var(--ink)}
+.menu-toggle{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;place-items:center;transition:color .3s,border-color .3s}
+.menu-toggle svg{width:22px;height:22px}
+.site-head.solid .menu-toggle,.site-head.open .menu-toggle{color:var(--ink);border-color:var(--line)}
+.site-head.open{background:#fff;box-shadow:0 1px 0 var(--line)}
+
+.wa-fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:28px;height:28px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a1f1f}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,14,14,.88) 0%,rgba(24,14,14,.62) 42%,rgba(24,14,14,.05) 75%),linear-gradient(0deg,rgba(24,14,14,.55),transparent 40%)}
+.hero-inner{position:relative;z-index:2;padding:9rem 0 4.5rem}
+.hero h1{font-size:var(--s5);max-width:14ch}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span > i{display:block;font-style:normal}
+.hero p{max-width:46ch;margin-top:1.4rem;font-size:var(--s1);color:rgba(255,255,255,.88)}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.hero .kicker{color:var(--gold)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.25)}
+.hero-facts div{font-size:.95rem;color:rgba(255,255,255,.8)}
+.hero-facts b{display:block;font-family:var(--head);font-stretch:85%;font-size:1.35rem;color:#fff;line-height:1.2}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--red);color:#fff;overflow:hidden}
+.marquee-track{display:flex;width:max-content;gap:3rem;padding:1.05rem 0;font-family:var(--head);font-stretch:85%;font-weight:600;font-size:1.2rem;white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+.marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(5rem,9vw,7.5rem) 0}
+.sec-head{max-width:40rem;margin-bottom:3rem}
+.sec-head h2{font-size:var(--s4)}
+.sec-head p{margin-top:1rem;color:var(--muted);font-size:var(--s1)}
+.reveal{will-change:transform,opacity}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:5rem;align-items:center}
+.about h2{font-size:var(--s4)}
+.about p{margin-top:1.2rem;color:var(--muted);max-width:56ch}
+.about .actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.media-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--mist)}
+.media-card video,.media-card img{width:100%;height:100%;object-fit:cover}
+.media-card figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.95);padding:.5rem .9rem;border-radius:8px;font-weight:600;font-size:.92rem}
+
+/* process */
+.process{background:var(--mist)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1.4rem;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;top:27px;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,1))}
+.steps li{position:relative;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--red);color:var(--red);font-family:var(--head);font-weight:700;font-size:1.05rem;margin-bottom:1.2rem}
+.steps h3{font-size:1.3rem;margin-bottom:.4rem}
+.steps p{color:var(--muted);font-size:.98rem}
+
+/* fryer video moment */
+.fryer{background:var(--paper);overflow:hidden}
+.fryer-pin{height:100svh;display:grid;place-items:center}
+.fryer-frame{position:relative;width:100vw;height:100svh;overflow:hidden;background:#1a1212}
+.fryer-frame video{width:100%;height:100%;object-fit:cover}
+.fryer-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,10,10,.8))}
+.fryer-copy{position:absolute;left:0;right:0;bottom:8vh;z-index:2;color:#fff;transition:opacity .6s ease, translate .6s ease}
+.js-motion .fryer-copy:not(.in){opacity:0;translate:0 30px}
+.fryer-copy h2{font-size:var(--s4);max-width:18ch}
+.fryer-copy p{margin-top:.8rem;max-width:48ch;color:rgba(255,255,255,.85);font-size:var(--s1)}
+
+/* products */
+.prod-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5rem;align-items:start}
+.showcase{position:sticky;top:110px}
+.show-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 20px 50px -30px rgba(31,26,27,.35)}
+.show-ph{position:relative;aspect-ratio:4/3;background:var(--mist);overflow:hidden}
+.show-ph > div{position:absolute;inset:0}
+.show-ph img{width:100%;height:100%;object-fit:cover}
+.show-tag{position:absolute;top:1rem;left:1rem;z-index:2;background:#fff;color:var(--red);font-weight:600;font-size:.88rem;padding:.3rem .8rem;border-radius:999px}
+.show-body{padding:1.6rem 1.8rem 1.8rem}
+.show-cat{color:var(--red);font-weight:600;font-size:.92rem}
+.show-body h3{font-size:var(--s3);margin:.3rem 0 .5rem}
+.show-body p{color:var(--muted)}
+.show-body .row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.4rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.filters button{font:inherit;font-weight:600;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.thumbs{list-style:none;border-top:1px solid var(--line)}
+.thumbs li.hide{display:none}
+.thumb{width:100%;display:flex;align-items:center;gap:1rem;font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem .4rem;cursor:pointer;color:var(--ink);transition:background .2s,padding .25s}
+.thumb:hover{background:var(--mist)}
+.thumb[aria-current="true"]{padding-left:1rem;background:var(--mist);box-shadow:inset 3px 0 0 var(--red)}
+.t-ph{position:relative;flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--mist)}
+.t-ph img{width:100%;height:100%;object-fit:cover}
+.thumb b{font-family:var(--head);font-stretch:85%;font-weight:600;font-size:1.12rem;flex:1}
+.thumb small{color:var(--muted);font-size:.88rem}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;font-family:var(--head);font-weight:600;color:var(--muted);background:var(--mist)}
+.t-ph .fallback{font-size:0}
+
+/* nutrition */
+.nutri-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.nutri{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.nutri article{border:1px solid var(--line);border-radius:var(--r);padding:1.8rem 1.5rem}
+.nutri .big{font-family:var(--head);font-weight:800;font-size:2.6rem;color:var(--red);line-height:1}
+.nutri h3{font-size:1.25rem;margin:.8rem 0 .4rem}
+.nutri p{color:var(--muted);font-size:.98rem}
+
+/* testimonials */
+.voices{background:var(--ink);color:#fff}
+.voices .sec-head p{color:rgba(255,255,255,.7)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.quotes figure{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.quotes blockquote{font-size:1.04rem;color:rgba(255,255,255,.9)}
+.quotes blockquote::before{content:"\201C";display:block;font-family:var(--head);font-size:3.5rem;line-height:.8;color:var(--gold);margin-bottom:.6rem}
+.quotes figcaption b{display:block;font-family:var(--head);font-stretch:85%;font-size:1.15rem}
+.quotes figcaption small{color:rgba(255,255,255,.6)}
+
+/* events */
+.ev-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.5rem}
+.ev-head .sec-head{margin:0}
+.ev-nav{display:flex;gap:.6rem}
+.ev-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.ev-nav button:hover{background:var(--ink);color:#fff}
+.ev-nav svg{width:20px;height:20px}
+.ev-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.ev .ph{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--mist)}
+.ev .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ev:hover .ph img{transform:scale(1.04)}
+.ev h3{font-size:1.2rem;margin-top:1rem}
+
+/* certifications */
+.certs{background:var(--mist)}
+.certs .wrap{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:center}
+.certs h2{font-size:var(--s3)}
+.certs p{color:var(--muted);margin-top:.6rem}
+.cert-row{display:grid;grid-template-columns:repeat(7,1fr);gap:1rem}
+.cert{position:relative;aspect-ratio:1;background:#fff;border-radius:12px;display:grid;place-items:center;padding:1rem;border:1px solid var(--line)}
+.cert img{max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s}
+.cert:hover img{filter:none;opacity:1}
+.cert .fallback{font-size:.85rem;background:#fff}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(31,26,27,.45)}
+.contact-info{background:var(--red);color:#fff;padding:3.2rem}
+.contact-info h2{font-size:var(--s4)}
+.contact-info .lead{margin-top:1rem;color:rgba(255,255,255,.9);max-width:40ch}
+.contact-info dl{margin-top:2.4rem;display:grid;gap:1.4rem}
+.contact-info dt{font-size:.9rem;color:rgba(255,255,255,.75)}
+.contact-info dd{font-weight:600}
+.contact-info dd a{text-decoration:none}
+.contact-info dd a:hover{text-decoration:underline}
+.contact-info .actions{margin-top:2.2rem}
+form{background:#fff;padding:3.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem;align-content:start}
+form .full{grid-column:1/-1}
+form h3{font-size:1.6rem;grid-column:1/-1;margin-bottom:.3rem}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:10px;border:1px solid #CFC8C6;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(215,38,46,.15)}
+.form-note{grid-column:1/-1;font-size:.95rem;font-weight:600;color:var(--red-dark);min-height:1.4em}
+
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:4rem 0 2rem;margin-top:clamp(5rem,9vw,7.5rem)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+.foot img{width:130px;margin-bottom:1rem}
+.foot h4{font-family:var(--head);font-stretch:85%;color:#fff;font-size:1.05rem;margin-bottom:.9rem}
+.foot ul{list-style:none;display:grid;gap:.5rem}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;color:rgba(255,255,255,.55)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .about-grid,.prod-grid,.nutri-grid,.contact-grid,.certs .wrap{grid-template-columns:1fr;gap:3rem}
+  .contact-grid{gap:0}
+  .showcase{position:relative;top:0}
+  .quotes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:1.6rem}
+  .steps::before,.steps::after{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .steps::after{transform-origin:top;transform:scaleY(var(--p,1))}
+  .steps li{padding-left:76px;min-height:56px}
+  .steps li::before{position:absolute;left:0;top:0;margin:0}
+  .cert-row{grid-template-columns:repeat(4,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .ev-row{grid-template-columns:repeat(2,1fr)}
+  .menu-toggle{display:grid}
+  .site-head nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.4rem 1.5rem 1.5rem;box-shadow:0 24px 30px -22px rgba(0,0,0,.35);display:none}
+  .site-head.open nav{display:flex}
+  .site-head nav a:not(.btn){color:var(--ink);padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .site-head nav a:not(.btn)::after{display:none}
+  .site-head nav .btn{margin-top:1.1rem;justify-content:center}
+}
+@media (max-width:640px){
+  .hero-facts{gap:1.4rem}
+  .nutri{grid-template-columns:1fr}
+  .ev-head{flex-direction:column;align-items:start}
+  .ev-row{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:2rem}
+  .contact-info{padding:2rem}
+  .cert-row{grid-template-columns:repeat(3,1fr)}
+  .foot{grid-template-columns:1fr}
+  .site-head .logo img{width:108px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Funwave home"><img src="images/logo.webp" alt="Funwave – Ultimate fresh bite"></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <nav aria-label="Main" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#events">Events</a>
+      <a href="#certifications">Quality</a>
+      <a class="btn" href="#contact">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<a class="wa-fab" href="https://wa.me/919426122518" target="_blank" rel="noopener" aria-label="Chat with Funwave on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media"><img data-src="__banner" alt="Funwave Foods frozen potato snacks" fetchpriority="high"></div>
+    <div class="wrap hero-inner">
+      <div class="kicker">Funwave Foods, Gujarat</div>
+      <h1 id="hero-title"><span><i>Frozen potato snacks</i></span><span><i>for kitchens</i></span><span><i>around the world</i></span></h1>
+      <p>French fries, hash browns, patties and potato bites, made at our plant in Morbi and supplied to restaurants, retailers and distributors in India and overseas.</p>
+      <div class="actions">
+        <a class="btn" href="#products">Explore products</a>
+        <a class="btn ghost" href="#contact">Request bulk pricing</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>14 products</b>Fries, hash browns, patties, bites</div>
+        <div><b>Certified plant</b>ISO 22000, BRCGS, HACCP, FSSAI</div>
+        <div><b>Export ready</b>Shipping to buyers overseas</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- ABOUT -->
+  <section class="about sec" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="kicker">Who we are</div>
+        <h2 id="about-title">One of India's leading makers of frozen potato products</h2>
+        <p>Funwave started with a clear aim: quick food that is good for you and tastes great. We work directly with the farmers who grow our potatoes, using sustainable practices that protect the crop and give growers a fair return.</p>
+        <p>Fries are our best seller, and the range now covers appetisers, patties and prepared potato snacks for both retail shelves and foodservice kitchens.</p>
+        <div class="actions">
+          <a class="btn outline" href="https://funwave.in/assets/img/Brochure/Funwave.pdf" target="_blank" rel="noopener">Download brochure (PDF)</a>
+        </div>
+      </div>
+      <figure class="media-card reveal">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/FOODEX%20JAPAN%202026.png" aria-label="The Funwave retail range of snack packs">
+          <source src="media/f1.mp4" type="video/mp4">
+          <source src="https://funwave.in/assets/video/f1.mp4" type="video/mp4">
+        </video>
+        <figcaption>Our retail range</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process sec" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">How it's made</div>
+        <h2 id="process-title">From the field to your fryer</h2>
+      </div>
+      <ol class="steps" id="steps">
+        <li><h3>Grown</h3><p>Potatoes from partner farms using sustainable practices.</p></li>
+        <li><h3>Cut</h3><p>Washed, peeled and cut to shape for each product.</p></li>
+        <li><h3>Frozen</h3><p>Prepared and frozen fresh at our Morbi plant.</p></li>
+        <li><h3>Shipped</h3><p>Cold-chain delivery across India and overseas.</p></li>
+        <li><h3>Fried</h3><p>Straight from freezer to fryer in your kitchen.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FRYER: video expands to full screen on scroll -->
+  <section class="fryer" aria-labelledby="fryer-title">
+    <div class="fryer-pin">
+      <div class="fryer-frame">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/WOFEX-%20World%20Food%20Expo%201.png" aria-label="Funwave fries going from the pack into a fryer basket">
+          <source src="media/funwavebanner1.mp4" type="video/mp4">
+          <source src="https://funwave.in/assets/video/funwavebanner1.mp4" type="video/mp4">
+        </video>
+        <div class="fryer-copy">
+          <div class="wrap">
+            <h2 id="fryer-title">Pack to plate, with no prep</h2>
+            <p>Every product is cut, cooked and frozen at the plant, so your kitchen simply opens the pack and fries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="sec" id="products" aria-labelledby="prod-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Our products</div>
+        <h2 id="prod-title">Fourteen frozen snacks for every menu</h2>
+        <p>Select a product to see it up close, or filter by category.</p>
+      </div>
+      <div class="prod-grid">
+        <div class="showcase">
+          <article class="show-card" aria-live="polite">
+            <div class="show-ph" id="showPh"><span class="show-tag" id="showTag" hidden></span></div>
+            <div class="show-body">
+              <div class="show-cat" id="showCat"></div>
+              <h3 id="showName"></h3>
+              <p id="showDesc"></p>
+              <div class="row">
+                <a class="btn" id="showCta" href="#contact">Request a sample</a>
+                <a class="btn outline" href="https://funwave.in/assets/img/Brochure/Funwave.pdf" target="_blank" rel="noopener">Product specs</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div>
+          <div class="filters" role="group" aria-label="Filter products">
+            <button aria-pressed="true" data-f="all">All</button>
+            <button aria-pressed="false" data-f="fries">Fries</button>
+            <button aria-pressed="false" data-f="hash">Hash browns</button>
+            <button aria-pressed="false" data-f="bites">Patties &amp; bites</button>
+          </div>
+          <ul class="thumbs" id="thumbs"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section class="sec" style="padding-top:0" aria-labelledby="good-title">
+    <div class="wrap nutri-grid">
+      <div class="sec-head reveal" style="margin:0">
+        <div class="kicker">Why potatoes</div>
+        <h2 id="good-title">A nutritious base for a balanced diet</h2>
+        <p>Potatoes are rich in vitamins, minerals and fibre, and work in almost any meal.</p>
+      </div>
+      <div class="nutri">
+        <article class="reveal"><div class="big">C</div><h3>Vitamin C</h3><p>Supports a healthy immune system.</p></article>
+        <article class="reveal"><div class="big">K</div><h3>Potassium</h3><p>Helps maintain healthy blood pressure.</p></article>
+        <article class="reveal"><div class="big">B6</div><h3>Vitamin B6 and fibre</h3><p>Support digestion and energy.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="voices sec" aria-labelledby="voice-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker" style="color:var(--gold)">Testimonials</div>
+        <h2 id="voice-title">Trusted by restaurants, retailers and distributors</h2>
+      </div>
+      <div class="quotes">
+        <figure class="reveal">
+          <blockquote>I've ordered Funwave fries for my restaurant for a year. They arrive frozen solid, stay fresh until we fry them, and customers love the crispy texture.</blockquote>
+          <figcaption><b>Gaurav</b><small>Restaurant owner</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <blockquote>Shipping overseas went smoothly. The team kept me updated throughout, the fries arrived on time and in excellent condition, and my customers like the taste.</blockquote>
+          <figcaption><b>Wulan</b><small>International distributor</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <blockquote>Years of consistent quality at competitive prices, and a team that responds quickly. I recommend Funwave to anyone who needs a reliable frozen food supplier.</blockquote>
+          <figcaption><b>Fatima</b><small>Grocery store owner</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="sec" id="events" aria-labelledby="ev-title">
+    <div class="wrap">
+      <div class="ev-head">
+        <div class="sec-head reveal">
+          <div class="kicker">Events</div>
+          <h2 id="ev-title">Meet us at international food expos</h2>
+        </div>
+      </div>
+      <div class="ev-row" id="evRow"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs sec" id="certifications" aria-labelledby="cert-title">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Quality</div>
+        <h2 id="cert-title">Certified to international food safety standards</h2>
+        <p>Our plant and products are audited and certified by recognised bodies.</p>
+      </div>
+      <div class="cert-row" id="certRow"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact" aria-labelledby="contact-title" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <h2 id="contact-title">Let's work together</h2>
+          <p class="lead">Tell us which products you need and in what quantity. We'll reply with pricing, samples and shipping options.</p>
+          <dl>
+            <div><dt>Phone</dt><dd><a href="tel:+919426122518">+91 94261 22518</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:business@funwave.in">business@funwave.in</a></dd></div>
+            <div><dt>Address</dt><dd>Funwave Foods LLP, Survey No. 164/2P1, 164/2P2, 165/2P2, Morbi–Rajkot Highway, At. Chhatar, Tal. Tankara, Morbi 363650, Gujarat, India</dd></div>
+          </dl>
+          <div class="actions"><a class="btn light" href="https://wa.me/919426122518" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        </div>
+        <form id="quote" novalidate>
+          <h3>Send an enquiry</h3>
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Company<input name="company" autocomplete="organization"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Business type
+            <select name="type"><option>Restaurant or café</option><option>Retailer</option><option>Distributor or importer</option><option>Other</option></select>
+          </label>
+          <label class="full">Requirements<textarea name="msg" id="msg" placeholder="Products, monthly quantity, destination country…"></textarea></label>
+          <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="images/logo.webp" alt="Funwave">
+        <p>Frozen potato snacks made in Morbi, Gujarat, for kitchens in India and abroad.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#certifications">Quality</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="#products" data-go="fries">French fries</a></li><li><a href="#products" data-go="hash">Hash browns</a></li><li><a href="#products" data-go="bites">Patties &amp; bites</a></li><li><a href="https://funwave.in/assets/img/Brochure/Funwave.pdf" target="_blank" rel="noopener">Brochure</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="tel:+919426122518">+91 94261 22518</a></li><li><a href="mailto:business@funwave.in">business@funwave.in</a></li><li><a href="https://wa.me/919426122518" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 Funwave Foods LLP. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const IMG = "https://funwave.in/assets/img/";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+
+/* ---------- data (from funwave.in) ---------- */
+const products = [
+  ["French Fries","fries","products/French%20Fries.jpg","Classic straight-cut fries: golden and crisp outside, fluffy inside.","Best seller"],
+  ["Crinkle Cut Fries","fries","products/Crinkle%20cut%20French%20Frise%C2%A0.jpg","Ridged fries that hold seasoning and dips well."],
+  ["Super Crisp","fries","products/Super%20Crisp%20fries-NEW.jpg","Coated fries that stay crisp for longer after frying."],
+  ["Masala Coated","fries","products/Masala%20french%20fries.jpg","Fries with an Indian spice coating."],
+  ["Spicy Wedges","fries","products/Spicy%20Wedges.jpg","Skin-on potato wedges with a spiced coating."],
+  ["Hash Brown","hash","products/hash%20brown-NEW.jpg","Shredded potato, pressed and ready for the breakfast menu."],
+  ["Oval Hash Brown","hash","products/Oval%20Hash%20Brown-NEW.jpg","Quick-service format, sized for a bun or a tray."],
+  ["Rectangle Hash Brown","hash","products/Rectangle%20Hash%20Brown-NEW.jpg","Uniform, stackable and evenly crisp."],
+  ["Veg Burger Patty","bites","products/Veg%20Burger%20Patty.jpg","A firm vegetable patty that holds its shape on the grill."],
+  ["Herb Chilli Patty","bites","products/Herb%20Chilli%20Patty.jpg","Potato patty with green herbs and chilli."],
+  ["Aloo Tikki","bites","products/Aloo%20Tikki.jpg","The classic Indian potato tikki, ready to fry."],
+  ["Chilli Garlic Bites","bites","products/Chilli%20Garlic%20Bites.jpg","Bite-sized potato snacks with chilli and garlic."],
+  ["Veggie Finger","bites","products/Veggie%20Finger.jpg","Crumbed vegetable fingers for snacks and kids' menus."],
+  ["Potato Cheese Shotz","bites","products/Potato%20Cheese%20Shotz.jpg","Crisp potato shell with a melted cheese centre."]
+];
+const catName = {fries:"Fries", hash:"Hash browns", bites:"Patties & bites"};
+const events = [
+  ["WOFEX – World Food Expo","Events/WOFEX-%20World%20Food%20Expo%201.png"],
+  ["FHA Food & Beverage, Singapore","Events/FHA-%20Food%20%26%20Beverages%20Singpore.png"],
+  ["FOODEX Japan 2026","Events/FOODEX%20JAPAN%202026.png"],
+  ["Funwave Cricket Tournament 2024","Events/Cricket%20Tournament%202024.png"]
+];
+const certs = [["ISO 22000","certifications/iso%2022000.png"],["HACCP","certifications/haccp.png"],["BRCGS","certifications/brcgs.png"],["FSSAI","certifications/fassai.png"],["APEDA","certifications/apeda.png"],["Halal (Jamiat)","certifications/jamiat.png"],["Sedex","sedex-logo.png"]];
+
+/* ---------- images: local copy in images/ first, then funwave.in, then a plain label ---------- */
+function imgFail(el){
+  if (el.dataset.remote && !el.dataset.tried){ el.dataset.tried = 1; el.src = el.dataset.remote; return; }
+  const s = document.createElement("span"); s.className = "fallback"; s.textContent = el.alt || ""; el.replaceWith(s);
+}
+/* hero banner: the live funwave.in banner, falling back to our local expo photo */
+const local = src => src === "__banner" ? "https://funwave.in/assets/video/banner2.jpg" : "images/" + src.split("/").pop();
+const remote = src => src === "__banner" ? "images/WOFEX-%20World%20Food%20Expo%201.png" : IMG + src;
+const img = (src, alt) => `<img src="${local(src)}" data-remote="${remote(src)}" alt="${alt}" decoding="async" onerror="imgFail(this)">`;
+document.querySelectorAll("img[data-src]").forEach(el => {
+  const s = el.dataset.src; el.dataset.remote = remote(s); el.onerror = () => imgFail(el); el.src = local(s);
+});
+
+/* ---------- header turns solid after the hero ---------- */
+const head = $("head");
+const setHead = () => head.classList.toggle("solid", scrollY > innerHeight * .75);
+addEventListener("scroll", setHead, {passive:true}); setHead();
+
+/* ---------- marquee ---------- */
+const words = products.map(p=>`<span>${p[0]}</span>`).join("");
+$("marquee").innerHTML = words + words;
+
+/* ---------- events & certs ---------- */
+$("evRow").innerHTML = events.map(([n,s]) => `<article class="ev"><div class="ph">${img(s,n)}</div><h3>${n}</h3></article>`).join("");
+$("certRow").innerHTML = certs.map(([n,s]) => `<div class="cert" title="${n}">${img(s,n)}</div>`).join("");
+/* ---------- mobile menu ---------- */
+const toggle = $("menuToggle"), mainNav = $("mainNav");
+const setMenu = open => { head.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open); toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
+toggle.addEventListener("click", () => setMenu(!head.classList.contains("open")));
+mainNav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && head.classList.contains("open")) { setMenu(false); toggle.focus(); } });
+
+/* ---------- product showcase ---------- */
+const thumbs = $("thumbs");
+thumbs.innerHTML = products.map(([n,c,s],i) =>
+  `<li data-c="${c}"><button class="thumb" data-i="${i}" aria-current="${i===0}"><span class="t-ph">${img(s,n)}</span><b>${n}</b><small>${catName[c]}</small></button></li>`).join("");
+function show(i){
+  const [n,c,s,d,t] = products[i];
+  thumbs.querySelectorAll(".thumb").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i));
+  $("showName").textContent = n; $("showDesc").textContent = d; $("showCat").textContent = catName[c];
+  $("showTag").hidden = !t; $("showTag").textContent = t || "";
+  $("showCta").onclick = () => { $("msg").value = `I'd like to request a sample of ${n}.`; };
+  const ph = $("showPh"), layer = document.createElement("div");
+  layer.innerHTML = img(s,n); ph.appendChild(layer);
+  const layers = ph.querySelectorAll(":scope > div");
+  if (window.gsap && !reduce) {
+    gsap.fromTo(layer,{opacity:0},{opacity:1,duration:.45,ease:"power2.out",onComplete:()=>layers.forEach(l => l !== layer && l.remove())});
+    gsap.fromTo(layer.firstElementChild,{scale:1.06},{scale:1,duration:1.2,ease:"power3.out"});
+    gsap.fromTo(["#showCat","#showName","#showDesc"],{y:10,opacity:0},{y:0,opacity:1,duration:.4,stagger:.05,ease:"power2.out"});
+  } else layers.forEach(l => l !== layer && l.remove());
+}
+thumbs.addEventListener("click", e => {
+  const b = e.target.closest(".thumb"); if (!b) return;
+  show(+b.dataset.i);
+  if (matchMedia("(max-width:1000px)").matches) document.querySelector(".showcase").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+});
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  const f = b.dataset.f, lis = [...thumbs.children];
+  lis.forEach(li => li.classList.toggle("hide", !(f==="all" || li.dataset.c===f)));
+  show(+lis.find(li => !li.classList.contains("hide")).querySelector(".thumb").dataset.i);
+}));
+show(0);
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => document.querySelector(`.filters [data-f="${a.dataset.go}"]`).click()));
+
+/* ---------- enquiry form (front-end only: opens the visitor's mail app) ---------- */
+$("quote").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, note = $("formNote");
+  if (!f.name.value.trim() || !f.email.value || !f.email.checkValidity()) { note.textContent = "Please add your name and a valid email address."; return; }
+  const body = `Name: ${f.name.value}\nCompany: ${f.company.value}\nEmail: ${f.email.value}\nBusiness type: ${f.type.value}\n\n${f.msg.value}`;
+  location.href = `mailto:business@funwave.in?subject=${encodeURIComponent("Enquiry from "+f.name.value)}&body=${encodeURIComponent(body)}`;
+  note.textContent = "Your email app is opening with the enquiry filled in.";
+});
+
+/* ---------- motion: restrained and purposeful ---------- */
+if (window.gsap && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero: lines rise from behind a mask, image settles from a slow zoom */
+  gsap.timeline({defaults:{ease:"power3.out"}})
+    .from(".hero-media img",{scale:1.12,duration:2.4,ease:"power2.out"},0)
+    .from(".hero .kicker",{y:16,opacity:0,duration:.6},.2)
+    .from(".hero h1 i",{yPercent:110,duration:.9,stagger:.12},.3)
+    .from(".hero p, .hero .actions",{y:20,opacity:0,duration:.7,stagger:.1},.8)
+    .from(".hero-facts > div",{y:16,opacity:0,duration:.6,stagger:.08},1.05);
+  gsap.to(".hero-media img",{scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true},yPercent:12});
+
+  /* marquee: slow, steady */
+  gsap.to("#marquee",{xPercent:-50,duration:45,ease:"none",repeat:-1});
+
+  /* section content eases in once */
+  gsap.utils.toArray(".reveal").forEach(el => gsap.from(el,{scrollTrigger:{trigger:el,start:"top 86%"},y:28,opacity:0,duration:.8,ease:"power3.out"}));
+
+  /* process line draws as you scroll through the steps */
+  const steps = $("steps");
+  steps.style.setProperty("--p", 0);
+  ScrollTrigger.create({trigger:steps,start:"top 75%",end:"bottom 55%",scrub:.6,onUpdate:s => steps.style.setProperty("--p", s.progress.toFixed(3))});
+  gsap.from(".steps li",{scrollTrigger:{trigger:steps,start:"top 78%"},y:20,opacity:0,duration:.6,stagger:.1,ease:"power2.out"});
+
+  /* signature moment: the fryer video opens out to full screen */
+  document.documentElement.classList.add("js-motion");
+  const copy = document.querySelector(".fryer-copy");
+  gsap.timeline({scrollTrigger:{trigger:".fryer",start:"top top",end:"+=120%",pin:true,scrub:1,invalidateOnRefresh:true,
+      onUpdate:self => copy.classList.toggle("in", self.progress > .55)}})
+    .fromTo(".fryer-frame",
+      {width:() => Math.min(760, innerWidth*.86), height:() => Math.min(430, innerWidth*.52), borderRadius:16},
+      {width:() => innerWidth, height:() => innerHeight, borderRadius:0, ease:"none"});
+}
+</script>
+</body>
+</html>
