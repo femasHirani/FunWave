@@ -248,7 +248,8 @@ h2{font-size:clamp(2rem,3.6vw,3rem);margin-top:1rem}
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:start}
 .cinfo{margin-top:2.4rem;display:grid;gap:1.4rem}
-.cinfo div{display:grid;grid-template-columns:48px 1fr;gap:1rem;align-items:start}
+.cinfo > div{display:grid;grid-template-columns:48px 1fr;gap:1rem;align-items:start}
+.cinfo > div > div{display:grid;gap:.15rem}
 .cinfo .ic{width:48px;height:48px;border-radius:12px;background:var(--paper);display:grid;place-items:center}
 .cinfo .ic svg{width:21px;height:21px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cinfo small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -256,7 +257,8 @@ h2{font-size:clamp(2rem,3.6vw,3rem);margin-top:1rem}
 .cinfo a:hover{color:var(--red)}
 form{background:var(--paper);border-radius:18px;padding:2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem}
 form .full{grid-column:1/-1}
-label{display:grid;gap:.4rem;font-size:.88rem;font-weight:600}
+label{display:block;font-size:.88rem;font-weight:600}
+label input,label select,label textarea{display:block;margin-top:.45rem}
 label span.opt{font-weight:400;color:var(--muted)}
 input,select,textarea{font:inherit;font-size:.98rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s;width:100%}
 textarea{min-height:130px;resize:vertical}
