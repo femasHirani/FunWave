@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funwave Foods | Frozen potato products from Morbi, Gujarat</title>
+<meta name="description" content="Funwave Foods makes and exports frozen French fries, hash browns, patties and potato snacks from Morbi, Gujarat, India.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Modak&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#98d6f5; --frost:#e6f5fd; --gold:#f8e71c; --ketchup:#cf1d27; --leaf:#1c6638; --navy:#12234a; --white:#fff;
+  --fat:"Modak","Arial Black",sans-serif; --text:"Anek Latin",system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,76px); --space:clamp(72px,9vw,144px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:450 18px/1.5 var(--text);color:var(--navy);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+[hidden]{display:none!important}
+.fat{font:400 clamp(46px,6.6vw,108px)/.88 var(--fat);letter-spacing:.005em;text-wrap:balance}
+.lead{max-width:34em;font-size:clamp(18px,1.4vw,22px);text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:3px 24px 0;border-radius:999px;background:var(--ketchup);color:var(--white);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#a9161d}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);height:76px;padding:0 var(--pad);background:var(--sky)}
+.brand{margin-right:auto}
+.brand img{display:block;width:138px;height:auto}
+.nav nav{display:flex;gap:inherit}
+.nav nav a{display:flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none}
+.nav nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.nav .btn{min-height:46px;padding:3px 20px 0}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin:-3px -8px 0 9px;padding:2px 6px 0;border-radius:99px;background:var(--gold);color:var(--navy);font-size:15px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--white);place-items:center}
+
+/* hero */
+.hero{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;min-height:min(calc(100svh - 76px),1040px);background:var(--sky);overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.haze{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 72% 45%,#f4fbff 0,#e6f5fdcc 32%,transparent 68%);opacity:calc(1 - var(--cook,0))}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(16px,3vh,44px) var(--pad)}
+h1{font:400 clamp(58px,min(8.7vw,17svh),164px)/.82 var(--fat);color:var(--ketchup);white-space:nowrap}
+h1 span{display:block}
+.hero .lead{margin-top:clamp(18px,3vh,34px);max-width:27em}
+.stage{align-self:stretch;min-height:300px}
+.cook{display:grid;grid-template-columns:auto minmax(260px,1fr) auto;align-items:center;gap:18px clamp(24px,3.4vw,60px);margin:0 var(--pad) clamp(18px,3vh,34px);padding:18px clamp(18px,2.2vw,34px);background:var(--white);border-radius:28px}
+.shapes{display:flex;flex-wrap:wrap;gap:4px}
+.shapes button{min-height:46px;padding:3px 17px 0;border-radius:99px;font-weight:650}
+.shapes button:hover{background:var(--frost)}
+.shapes button[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.timer label{display:flex;justify-content:space-between;gap:16px;font-weight:650;line-height:1.3}
+.timer output{color:var(--ketchup)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;background:none;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#bfe4f7,#f7e3a1 38%,#ffc425 62%,#e98a12 80%,#6b3410)}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#bfe4f7,#f7e3a1 38%,#ffc425 62%,#e98a12 80%,#6b3410)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:var(--ketchup);border:5px solid var(--white);box-shadow:0 2px 8px #12234a66}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ketchup);border:5px solid var(--white);box-shadow:0 2px 8px #12234a66}
+.no3d .stage{border-radius:40px;background:url("img/fries.jpg") center/cover}
+
+/* range */
+.range-head{padding:var(--space) var(--pad) clamp(36px,4vw,60px)}
+.range-head .lead{margin-top:18px}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:10px;font-weight:650}
+.seg{display:inline-flex;padding:5px;border-radius:99px;background:var(--frost)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:3px 20px 0;border-radius:99px;font-weight:650;white-space:nowrap}
+.seg input:checked+span{background:var(--navy);color:var(--white)}
+.seg input:focus-visible+span{outline:3px solid var(--ketchup);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0}
+.tile,.group{--fg:var(--white);display:flex;flex-direction:column;background:var(--bg);color:var(--fg);overflow:hidden}
+.dark-text{--fg:var(--navy)}
+.group{position:relative;padding:clamp(20px,2.4vw,40px)}
+.group h3{font:400 clamp(34px,4.6vw,76px)/.88 var(--fat);text-wrap:balance}
+.group canvas{flex:1;width:100%;min-height:150px;height:0;object-fit:contain}
+.g3{grid-column:span 3}.g2{grid-column:span 2}
+.shot{overflow:hidden;aspect-ratio:4/5}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--at,72%);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.tile:hover .shot img{transform:scale(1.05)}
+.info{flex:1;display:flex;flex-direction:column;align-items:start;gap:7px;padding:20px clamp(14px,1.6vw,26px) 24px}
+.info h4{font:750 clamp(21px,1.75vw,28px)/1.05 var(--text);font-stretch:90%}
+.info p{line-height:1.35;margin-bottom:9px}
+.add{min-height:46px;margin-top:auto;padding:3px 18px 0;border-radius:99px;background:var(--white);color:var(--navy);font-weight:700;white-space:nowrap}
+.add:hover{background:var(--frost)}
+.add[aria-pressed=true]{background:var(--gold)}
+.tile :focus-visible{outline-color:var(--fg)}
+.cook .add{margin:0;background:var(--navy);color:var(--white);min-width:200px}.cook .add:hover{background:#24407a}
+.cook .add[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+
+/* temperature journey */
+.day{padding:var(--space) var(--pad);background:var(--gold)}
+.day-head{display:grid;grid-template-columns:1.25fr 1fr;gap:24px clamp(24px,5vw,90px);align-items:end}
+.plot{position:relative;height:clamp(300px,31vw,440px);margin-top:clamp(24px,4vw,56px)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--navy);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot line{stroke:var(--navy);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.zero{position:absolute;left:0;margin-top:10px;font-size:18px;font-weight:650}
+.pt{position:absolute;width:48px;height:48px;margin:-24px;display:grid;place-items:center;border-radius:50%}
+.pt::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--gold);border:6px solid var(--navy);transition:transform .2s}
+.pt:hover::before{transform:scale(1.25)}
+.pt[aria-pressed=true]::before{transform:scale(1.7);background:var(--white);border-color:var(--ketchup);border-width:5px}
+.pt span{position:absolute;bottom:calc(100% + 5px);font-weight:750;font-size:20px;line-height:1.1;white-space:nowrap;text-align:center}
+.pt.low span{bottom:auto;top:calc(100% + 5px)}
+.stepbox{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,72px);padding:clamp(22px,2.6vw,40px);border-radius:28px;background:var(--white)}
+.deg{min-width:4.2em;font:400 clamp(44px,4.6vw,76px)/.85 var(--fat);color:var(--ketchup);padding-top:.12em}
+.stepbox p{max-width:34em;font-size:clamp(18px,1.5vw,22px)}
+.move{display:flex;gap:8px}
+.move button{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center}
+.move button:disabled{background:var(--frost);color:#6d7b95;cursor:default}
+
+/* exhibitions, quality, questions */
+.block{padding:var(--space) var(--pad)}
+.block .lead{margin-top:18px}
+.shows{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:clamp(16px,2vw,32px);margin-top:clamp(32px,4vw,60px)}
+.shows figure:first-child{grid-row:span 2}
+.shows figure{display:flex;flex-direction:column}
+.shows img{display:block;width:100%;flex:1;min-height:0;height:clamp(210px,20vw,320px);object-fit:cover;border-radius:28px}
+.shows figure:first-child img{height:clamp(300px,44vw,700px);border-radius:44px}
+.shows figcaption{margin-top:10px;font-size:20px;font-weight:700;line-height:1.2}
+.quality{background:var(--sky)}
+.certs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;list-style:none;padding:0;margin-top:clamp(32px,4vw,56px)}
+.certs li{display:grid;grid-template-rows:96px auto;gap:12px;justify-items:center;align-items:center;padding:22px 12px 16px;border-radius:22px;background:var(--white);text-align:center;font-weight:650;line-height:1.15}
+.certs img{max-width:min(100%,116px);max-height:92px;object-fit:contain}
+.said{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,68px);margin-top:clamp(44px,5vw,80px)}
+.said blockquote{margin:0;font-size:clamp(21px,1.7vw,27px);font-weight:600;line-height:1.28;text-wrap:pretty}
+.said figcaption{margin-top:14px}
+.ask{display:grid;grid-template-columns:1fr 1.2fr;gap:36px clamp(36px,7vw,130px)}
+.ask details{border-bottom:3px solid var(--navy)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;cursor:pointer;font-size:clamp(20px,1.6vw,25px);font-weight:700;line-height:1.2;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 44px/1 var(--fat);color:var(--ketchup)}
+details[open] summary::after{content:"–"}
+details p{max-width:36em;padding-bottom:24px}
+
+/* enquiry */
+.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(36px,7vw,130px);padding:var(--space) var(--pad);background:var(--ketchup);color:var(--white)}
+.enquiry :focus-visible{outline-color:var(--gold)}
+.enquiry .lead{margin-top:22px}
+.contact{margin-top:32px;font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.6}
+.addr{max-width:27em;margin-top:18px}
+.send{display:flex;flex-wrap:wrap;gap:10px}.btn.alt{background:var(--navy)}.btn.alt:hover{background:#24407a}
+#buyer{display:grid;grid-template-columns:1fr 1fr;border-radius:32px}#buyer span{justify-content:center}
+form{display:grid;gap:22px;padding:clamp(22px,2.8vw,44px);border-radius:32px;background:var(--white);color:var(--navy)}
+form .btn{justify-self:start}
+form :focus-visible{outline-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;margin-bottom:5px;font-weight:650}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 16px 9px;border:2px solid #7f8ba5;border-radius:14px;background:var(--white)}
+.field [aria-invalid=true]{border-color:var(--ketchup)}
+.err{margin-top:4px;color:var(--ketchup);font-size:16px;font-weight:600}
+.picked{display:flex;flex-wrap:wrap;gap:8px}
+.picked button{min-height:44px;padding:3px 14px 0 16px;border-radius:99px;background:var(--gold);font-weight:650}
+.picked button::after{content:"×";margin-left:9px;font-size:20px;line-height:1}
+.done{padding:16px 20px;border-radius:16px;background:var(--frost);font-weight:600}
+
+footer{padding:clamp(48px,6vw,90px) var(--pad) 32px;background:var(--navy);color:var(--white)}
+footer :focus-visible{outline-color:var(--gold)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
+.foot div{max-width:34em}
+.foot p{margin-top:22px}
+.foot img{display:block;width:clamp(240px,36vw,560px);height:auto}
+.foot ul{list-style:none;padding:0;font-weight:600}
+.foot li a{display:inline-flex;align-items:center;min-height:40px;text-underline-offset:5px}
+.legal{margin-top:32px;font-size:16px;color:#c9d6ee}
+
+@media(max-width:1180px){
+  .cook{grid-template-columns:1fr auto}.shapes{grid-column:1/-1}
+  .certs{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:900px){
+  .burger{display:grid}
+  .nav nav{position:absolute;top:76px;left:0;right:0;display:none;flex-direction:column;gap:0;padding:8px var(--pad) 20px;background:var(--sky)}
+  .nav nav.open{display:flex}.nav nav a{min-height:52px;font-size:22px}
+  .enquiry,.day-head,.ask,.said{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}.g3{grid-column:span 1}
+}
+@media(max-width:700px){
+  .nav{gap:10px;height:68px}.brand img{width:116px}.nav nav{top:68px}html{scroll-padding-top:68px}
+  .hero-top{grid-template-columns:1fr;gap:0;padding-top:22px}
+  h1{font-size:clamp(50px,min(18.4vw,10.6svh),120px)}.hero .lead{margin-top:14px;line-height:1.4}.hero-top{padding-bottom:6px}
+  .stage{min-height:236px}.cook{grid-template-columns:1fr}.cook .add{display:none}
+  .cook{margin:0 10px 10px;padding:14px;border-radius:24px;gap:12px 16px}
+  .shapes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}.shapes button{white-space:nowrap;flex:none}
+  .add{padding:3px 14px 0;font-size:16px}.info p{font-size:16px}
+  .seg{display:flex}.seg label{flex:1}.seg span{justify-content:center;padding:3px 10px 0}
+  .plot{margin-inline:14px}.pt span{font-size:15px}
+  .stepbox{grid-template-columns:1fr auto;gap:16px}.deg{min-width:0;font-size:46px}.stepbox>div:nth-child(2){grid-column:1/-1;grid-row:2;min-height:5.5em}
+  .shows{grid-template-columns:1fr}.shows figure:first-child{grid-row:auto}.shows img,.shows figure:first-child img{height:240px;border-radius:26px;flex:none}
+  .certs{grid-template-columns:1fr 1fr}.certs li:last-child{grid-column:span 2}
+  .two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Funwave Foods, home"><img src="img/logo.webp" alt="" width="2000" height="818"></a>
+  <nav id="links" aria-label="Main">
+    <a href="#range">Range</a><a href="#journey">How it’s made</a><a href="#shows">Exhibitions</a><a href="#quality">Quality</a>
+  </nav>
+  <a class="btn" href="#enquiry">Enquiry<span class="count" id="count" hidden></span></a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg width="20" height="14" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 2h16M2 12h16"/></svg></button>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="haze"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <div>
+      <h1><span>Goes in</span> <span>frozen.</span> <span>Comes out</span> <span>golden.</span></h1>
+      <p class="lead">Frozen potato snacks made in Morbi, Gujarat. Drag the slider to cook a batch.</p>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="cook">
+    <div class="shapes" id="shapes" role="group" aria-label="Choose a snack to cook"></div>
+    <div class="timer">
+      <label for="timer"><span>Drag to fry</span><output id="state" for="timer"></output></label>
+      <input type="range" id="timer" min="0" max="1.35" step="0.005" value="0">
+    </div>
+    <button type="button" class="add" id="heroAdd"></button>
+  </div>
+</section>
+
+<section id="range">
+  <div class="range-head"><h2 class="fat">Potato, fourteen ways</h2>
+  <p class="lead">Add what you’re interested in. Your list goes into the enquiry, and we reply with prices, pack sizes and samples.</p></div>
+  <ul class="tiles" id="tiles"></ul>
+</section>
+
+<section class="day" id="journey">
+  <div class="day-head">
+    <h2 class="fat">Cold from our plant to your kitchen</h2>
+    <p class="lead">We work directly with the farmers who grow our potatoes, using practices that protect the crop and paying growers fairly.</p>
+  </div>
+  <div class="plot" id="plot" role="group" aria-label="Steps from farm to fryer"></div>
+  <div class="stepbox">
+    <h3 class="deg" id="sName"></h3>
+    <div aria-live="polite"><p id="sText"></p></div>
+    <div class="move">
+      <button type="button" id="prev" aria-label="Previous step"><svg width="12" height="20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2-8 8 8 8"/></svg></button>
+      <button type="button" id="next" aria-label="Next step"><svg width="12" height="20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="shows">
+  <h2 class="fat">Meet us at the show</h2>
+  <p class="lead">We exhibit at food trade shows across Asia. Visit our stand to taste the range and meet the team.</p>
+  <div class="shows">
+    <figure><img loading="lazy" src="img/foodex.jpg" width="1800" height="1200" alt="Red Funwave stand at FOODEX Japan"><figcaption>FOODEX Japan 2026</figcaption></figure>
+    <figure><img loading="lazy" src="img/fha.jpg" width="1800" height="1200" alt="Funwave stand at FHA in Singapore"><figcaption>FHA Food &amp; Beverage, Singapore</figcaption></figure>
+    <figure><img loading="lazy" src="img/wofex.jpg" width="1800" height="1200" alt="Funwave stand at WOFEX"><figcaption>WOFEX, Philippines</figcaption></figure>
+  </div>
+</section>
+
+<section class="block quality" id="quality">
+  <h2 class="fat">Certified, with the paperwork ready</h2>
+  <p class="lead">Seven certifications covering food safety, halal, export and ethical trade. Copies are available on request.</p>
+  <ul class="certs" id="certs"></ul>
+  <div class="said">
+    <figure><blockquote>“Our customers love the crispy texture and delicious taste of these fries.”</blockquote><figcaption>Gaurav, restaurant owner</figcaption></figure>
+    <figure><blockquote>“The fries arrived on time and in excellent condition.”</blockquote><figcaption>Wulan, international distributor</figcaption></figure>
+    <figure><blockquote>“Their frozen French fries are consistently high-quality and competitively priced.”</blockquote><figcaption>Fatima, grocery store owner</figcaption></figure>
+  </div>
+</section>
+
+<section class="block ask" id="faq">
+  <h2 class="fat">Before you order</h2>
+  <div>
+    <details open><summary>Do you export outside India?</summary><p>Yes. We supply importers and distributors overseas. Tell us your destination port and we’ll quote with shipping options.</p></details>
+    <details><summary>Can I get samples first?</summary><p>Yes. Select the products you want and tell us where you are. We’ll arrange samples together with prices.</p></details>
+    <details><summary>What is the minimum order?</summary><p>It depends on the product and destination. Share your expected monthly volume and we’ll suggest pack sizes and an order quantity.</p></details>
+    <details><summary>How are the products stored and cooked?</summary><p>Store at −18 °C or below. Cook straight from frozen: deep-fry, air-fry or oven-bake, depending on the product.</p></details>
+  </div>
+</section>
+
+<section class="enquiry" id="enquiry">
+  <div>
+    <h2 class="fat">Tell us what you’re hungry for</h2>
+    <p class="lead" id="buyerText"></p>
+    <p class="contact"><a href="tel:+919426122518">+91 94261 22518</a><br><a href="mailto:business@funwave.in">business@funwave.in</a></p>
+    <address class="addr" style="font-style:normal">Funwave Foods LLP, Survey No. 164/2P1, 164/2P2, 165/2P2, Morbi–Rajkot Highway, At. Chhatar, Tal. Tankara, Morbi 363650, Gujarat, India</address>
+  </div>
+  <form id="form" novalidate>
+    <fieldset><legend>I’m buying for</legend><div class="seg" id="buyer">
+      <label><input type="radio" name="b" value="Restaurant or QSR" checked><span>Restaurant</span></label>
+      <label><input type="radio" name="b" value="Hotel or caterer"><span>Hotel</span></label>
+      <label><input type="radio" name="b" value="Retailer or supermarket"><span>Shop</span></label>
+      <label><input type="radio" name="b" value="Importer or distributor"><span>Import</span></label>
+    </div></fieldset>
+    <div><p style="font-weight:650;margin-bottom:8px">Products</p><div class="picked" id="picked"></div><p id="nopick">Nothing added yet. <a href="#range">Choose from the range</a>, or just send a message.</p></div>
+    <div class="two">
+      <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" aria-describedby="nameErr"><p class="err" id="nameErr" hidden>Enter your name.</p></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" aria-describedby="emailErr"><p class="err" id="emailErr" hidden>Enter an email like name@company.com.</p></div>
+    </div>
+    <div class="field"><label for="msg">Quantity and destination (optional)</label><textarea id="msg" rows="3" placeholder="2 tonnes a month, delivered to Ahmedabad"></textarea></div>
+    <div class="send"><button class="btn" value="wa">Send on WhatsApp</button><button class="btn alt" value="mail">Send by email</button></div>
+    <p class="done" id="done" role="status" hidden></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="foot"><div><img src="img/logo.webp" alt="Funwave, ultimate fresh bite" width="2000" height="818"></div>
+    <ul><li><a href="https://funwave.in/assets/img/Brochure/Funwave.pdf" target="_blank" rel="noopener">Brochure (PDF)</a></li><li><a href="https://wa.me/919426122518" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:business@funwave.in">Email</a></li><li><a href="#top">Back to top</a></li></ul></div>
+  <p class="legal">© 2026 Funwave Foods LLP</p>
+</footer>
+
+<script>
+/* ---------- content: edit here ---------- */
+const GROUPS=[
+ {name:'Fries and wedges',shape:'straight',bg:'var(--ketchup)',span:'g3',items:[
+  ['fries','French Fries','The classic straight cut. Golden outside, fluffy inside.'],
+  ['crinkle','Crinkle Cut Fries','Ridges that hold on to dips and seasoning.'],
+  ['super','Super Crisp Fries','Coated, so the crunch lasts longer on the plate.','90%'],
+  ['masala','Masala Coated Fries','Fries in an Indian spice coating.','55%'],
+  ['wedges','Spicy Wedges','Chunky skin-on wedges with a spicy seasoning.','50%']]},
+ {name:'Hash browns',shape:'hash',bg:'var(--sky)',dark:1,span:'',items:[
+  ['hash','Hash Brown','Shredded potato, pressed and ready for breakfast.','60%'],
+  ['oval','Oval Hash Brown','Sized for a bun or a breakfast tray.','40%'],
+  ['rect','Rectangle Hash Brown','Uniform, stackable and evenly crisp.','85%']]},
+ {name:'Patties and bites',shape:'tikki',bg:'var(--leaf)',span:'g2',items:[
+  ['burger','Veg Burger Patty','A vegetable patty that holds together on the grill.'],
+  ['herb','Herb Chilli Patty','Potato patty with green herbs and chilli.'],
+  ['tikki','Aloo Tikki','The street-food classic, ready to fry.'],
+  ['garlic','Chilli Garlic Bites','Bite-sized potato snacks with garlic and chilli.'],
+  ['finger','Veggie Fingers','Crumbed vegetable sticks for snacks and kids’ menus.'],
+  ['shotz','Potato Cheese Shotz','Crunchy potato shell, melted cheese centre.']]},
+];
+/* 3D pieces in the first screen: shape, product id, short name */
+const HERO=[['straight','fries','Fries'],['crinkle','crinkle','Crinkle'],['wedges','wedges','Wedges'],['tikki','tikki','Tikki'],['bites','shotz','Cheese Shotz']].map(([id,pid,chip])=>({id,pid,chip}));
+/* name, height on the line (0 top, 100 bottom), text */
+const STEPS=[
+ ['Grown',40,'Selected potatoes from partner farms.'],
+ ['Cut',40,'Washed, peeled and cut to shape for each product.'],
+ ['Frozen',80,'Frozen fresh at our Morbi plant and stored at −18 °C or below.'],
+ ['Shipped',80,'Cold-chain delivery across India and overseas.'],
+ ['Fried',14,'Straight from the freezer, with no thawing.'],
+];
+const BUYERS={'Restaurant or QSR':'Fries and hash browns that hold their crunch from fryer to table.','Hotel or caterer':'Patties, tikkis and bites for buffets, banquets and room service.','Retailer or supermarket':'Snacks shoppers can fry, bake or air-fry at home.','Importer or distributor':'Container loads, with export paperwork and cold-chain shipping.'};
+const CERTS=[['iso','ISO 22000'],['haccp','HACCP'],['brcgs','BRCGS'],['fssai','FSSAI'],['apeda','APEDA'],['jamiat','Halal (Jamiat)'],['sedex','Sedex']];
+const PHONE='919426122518',EMAIL='business@funwave.in';
+
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAMES=Object.fromEntries(GROUPS.flatMap(g=>g.items.map(i=>[i[0],i[1]])));
+
+/* menu */
+const setMenu=o=>{$('#links').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
+$('#burger').onclick=()=>setMenu(!$('#links').classList.contains('open'));
+$('#links').onclick=()=>setMenu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){setMenu(false);$('#burger').focus()}});
+
+/* hero cooking */
+const hero={shape:HERO[0],cook:0,onShape(){},onCook(){}};
+function setCook(v){
+  hero.cook=v;const t=$('#timer');t.value=v;
+  const s=v<.12?'Frozen solid':v<.45?'Starting to sizzle':v<.85?'Starting to colour':v<1.13?'Golden. Take them out!':'A bit too far';
+  $('#state').textContent=s;t.setAttribute('aria-valuetext',s);
+  $('#hero').style.setProperty('--cook',Math.min(1,v*1.6));hero.onCook();
+}
+let auto=0;const stopAuto=()=>{cancelAnimationFrame(auto);auto=0};
+function autoCook(delay){
+  stopAuto();if(calm)return setCook(1);
+  setCook(0);let t0;const step=n=>{t0??=n;const k=Math.min(1,Math.max(0,(n-t0-delay)/2600));setCook(k*k*(3-2*k));auto=k<1?requestAnimationFrame(step):0};
+  auto=requestAnimationFrame(step);
+}
+$('#timer').oninput=e=>{stopAuto();setCook(+e.target.value)};
+HERO.forEach(p=>{
+  const b=document.createElement('button');b.type='button';b.textContent=p.chip;b.setAttribute('aria-pressed',p===hero.shape);
+  b.onclick=()=>{if(p===hero.shape)return;hero.shape=p;[...$('#shapes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('#heroAdd').dataset.add=p.pid;paint();hero.onShape();autoCook(700)};
+  $('#shapes').append(b);
+});
+
+/* range + enquiry list */
+$('#tiles').innerHTML=GROUPS.map(g=>{const c=g.dark?' dark-text':'';return `<li class="group ${g.span}${c}" style="--bg:${g.bg}"><h3>${g.name}</h3><canvas data-shape="${g.shape}" aria-hidden="true"></canvas></li>`+
+ g.items.map(([id,n,t,at])=>`<li class="tile${c}" style="--bg:${g.bg}"><div class="shot"><img loading="lazy" src="img/${id}.jpg" width="337" height="600" alt="${n}, cooked and served"${at?` style="--at:${at}"`:''}></div><div class="info"><h4>${n}</h4><p>${t}</p><button type="button" class="add" data-add="${id}"></button></div></li>`).join('')}).join('');
+$('#heroAdd').dataset.add=HERO[0].pid;
+const picked=new Set(),toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);paint()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>toggle(b.dataset.add));
+function paint(){
+  document.querySelectorAll('[data-add]').forEach(b=>{const id=b.dataset.add,on=picked.has(id);b.setAttribute('aria-pressed',on);b.textContent=on?'Added':'Add to enquiry';b.setAttribute('aria-label',(on?'Added: ':'Add to enquiry: ')+NAMES[id])});
+  $('#count').hidden=$('#picked').hidden=!picked.size;$('#nopick').hidden=!!picked.size;$('#count').textContent=picked.size;
+  $('#picked').replaceChildren(...[...picked].map(id=>{const b=document.createElement('button');b.type='button';b.textContent=NAMES[id];b.setAttribute('aria-label','Remove '+NAMES[id]);b.onclick=()=>{toggle(id);($('#picked button')||$('#name')).focus()};return b}));
+}
+$('#certs').innerHTML=CERTS.map(([f,n])=>`<li><img loading="lazy" src="img/${f}.png" alt="">${n}</li>`).join('');
+const buyer=()=>$('#buyer input:checked').value,drawBuyer=()=>$('#buyerText').textContent=BUYERS[buyer()];
+$('#buyer').onchange=drawBuyer;
+
+/* the page has no server: the enquiry opens in the visitor's own WhatsApp or email, ready to send */
+const enquiryText=()=>['Hello Funwave, I’d like a quote.','',...(picked.size?['Products:',...[...picked].map(id=>'- '+NAMES[id]),'']:[]),'Business: '+buyer(),'Name: '+$('#name').value.trim(),'Email: '+$('#email').value.trim(),...($('#msg').value.trim()?['','Quantity and destination: '+$('#msg').value.trim()]:[])].join('\n');
+const enquiryLink=how=>{const t=encodeURIComponent(enquiryText());return how==='mail'?`mailto:${EMAIL}?subject=${encodeURIComponent('Quote request')}&body=${t}`:`https://wa.me/${PHONE}?text=${t}`};
+$('#form').onsubmit=e=>{
+  e.preventDefault();let first;
+  [['name',v=>v.trim()],['email',v=>/^\S+@\S+\.\S+$/.test(v)]].forEach(([id,ok])=>{const i=$('#'+id),bad=!ok(i.value);i.setAttribute('aria-invalid',bad);$('#'+id+'Err').hidden=!bad;if(bad)first??=i});
+  $('#done').hidden=true;if(first)return first.focus();
+  const how=e.submitter?.value||'wa',url=enquiryLink(how);
+  if(how==='mail')location.href=url;else window.open(url,'_blank','noopener');
+  $('#done').hidden=false;$('#done').textContent=how==='mail'?'Your email app is opening with the enquiry filled in. Press send there to finish.':'WhatsApp is opening with the enquiry filled in. Press send there to finish.';
+};
+
+/* farm to fryer line */
+let step=0;const X=i=>6+i*88/(STEPS.length-1);
+{const pts=STEPS.map((s,i)=>[X(i),s[1]]);let d='M'+pts[0];
+ for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],h=(c-a)/2;d+=`C${a+h},${b} ${c-h},${e} ${c},${e}`}
+ $('#plot').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="66" y2="66"/><path d="${d}"/></svg><span class="zero" style="top:66%">−18 °C or below</span>`+
+ STEPS.map((s,i)=>`<button type="button" class="pt${s[1]>66?' low':''}" style="left:${X(i)}%;top:${s[1]}%" aria-label="${s[0]}"><span>${s[0]}</span></button>`).join('');}
+function setStep(i){step=i;$('#sName').textContent=STEPS[i][0];$('#sText').textContent=STEPS[i][2];
+  document.querySelectorAll('.pt').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#prev').disabled=!i;$('#next').disabled=i===STEPS.length-1}
+document.querySelectorAll('.pt').forEach((b,i)=>b.onclick=()=>setStep(i));
+$('#prev').onclick=()=>setStep(step-1);$('#next').onclick=()=>setStep(step+1);
+
+paint();drawBuyer();setStep(0);setCook(0);
+window.demo={hero,calm,autoCook};
+</script>
+
+<script type="module">
+const {hero,calm,autoCook}=window.demo;
+try{
+const THREE=await import('three');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const canvas=document.getElementById('gl'),stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+R.toneMapping=THREE.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const TAU=Math.PI*2,sp=(v,e)=>Math.sign(v)*Math.abs(v)**e;
+
+/* ---------- shapes: a cross-section swept along z, with rounded ends ---------- */
+const sup=(w,h,e)=>a=>[w*sp(Math.cos(a),e),h*sp(Math.sin(a),e),Math.min(1,Math.abs(Math.sin(2*a))**3),0];
+function sweep({prof,L,c,r,mid=2,M=40,rough=.01,freq=5,mod},seed){
+  const rings=[],q=6,cap=7,H=L/2;
+  for(let i=1;i<=cap;i++)rings.push([-H,(1-c/r)*i/cap]);
+  for(let i=1;i<=q;i++){const a=i/q*Math.PI/2;rings.push([-H+c*(1-Math.cos(a)),1-c/r*(1-Math.sin(a))])}
+  for(let i=1;i<mid;i++)rings.push([-H+c+(L-2*c)*i/mid,1]);
+  for(let i=q;i>=1;i--){const a=i/q*Math.PI/2;rings.push([H-c*(1-Math.cos(a)),1-c/r*(1-Math.sin(a))])}
+  for(let i=cap;i>=1;i--)rings.push([H,(1-c/r)*i/cap]);
+  const P=[],E=[],S=[],I=[],ph=seed*7.3;
+  const put=(x,y,z,e,s)=>{
+    const n=Math.sin(x*freq+ph)*Math.sin(y*freq*1.1+ph*2)+Math.sin(z*freq*.9+ph*3)*Math.sin((x+y)*freq*1.7+ph),k=1+rough*n/r;
+    let v=[x*k,y*k,z+rough*.5*n];if(mod)v=mod(v,z/H,seed);P.push(...v);E.push(e);S.push(s)};
+  put(0,0,-H,.2,0);
+  for(const[z,s]of rings)for(let j=0;j<M;j++){const[x,y,e,k]=prof(j/M*TAU);put(x*s,y*s,z,Math.max(e*s,Math.abs(z)>H-c*1.2&&s>.6?.9:0),k)}
+  put(0,0,H,.2,0);const last=P.length/3-1,id=(i,j)=>1+i*M+j%M;
+  for(let j=0;j<M;j++){I.push(0,id(0,j+1),id(0,j),last,id(rings.length-1,j),id(rings.length-1,j+1));
+    for(let i=0;i<rings.length-1;i++)I.push(id(i,j),id(i,j+1),id(i+1,j),id(i,j+1),id(i+1,j+1),id(i+1,j))}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aEdge',new THREE.Float32BufferAttribute(E,1));g.setAttribute('aSkin',new THREE.Float32BufferAttribute(S,1));
+  g.setIndex(I);g.computeVertexNormals();return g;
+}
+const bend=k=>([x,y,z],t,s)=>[x,y+k*(s%2?1:-1)*t*t,z];
+/* wedge: apex at the bottom, skin on the curved top */
+const wedge=a=>{const u=a/TAU;if(u<.4){const b=Math.PI*(.5-.62*(.5-u/.4));return[.62*Math.cos(b)*1.05,.62*Math.sin(b)-.12,Math.abs(u-.2)>.17?.8:.1,1]}
+  const p=u<.7?(u-.4)/.3:(1-u)/.3,s=u<.7?-1:1,b=Math.PI*.81,ex=.65*Math.abs(Math.cos(b)),ey=.62*Math.sin(b)-.12;return[s*ex*(1-p),ey+(-.62-ey)*p,p>.8?.8:.05,0]};
+const SHAPES={
+ straight:{n:32,size:1.08,bump:[13,.010],make:s=>sweep({prof:sup(.17,.17,.36),L:[2.9,2.4,2.0][s],c:.05,r:.17,mid:26,mod:bend([.12,.05,.1][s])},s)},
+ crinkle:{n:20,size:1.05,bump:[13,.010],make:s=>sweep({prof:sup(.27,.17,.4),L:[2.7,2.3,2.0][s],c:.05,r:.2,mid:90,mod:([x,y,z],t)=>[x,y*(1+.24*Math.sin(z*17))+.09*t*t,z]},s)},
+ wedges:{n:13,size:1.15,bump:[10,.013],make:s=>sweep({prof:wedge,L:2.7,c:.04,r:.5,mid:40,M:60,rough:.02,mod:([x,y,z],t)=>{const k=Math.max(.06,(1-Math.abs(t)**2.3)**.62);return[x*k,-.62+(y+.62)*(.25+.75*k),z]}},s)},
+ curly:{n:8,size:1.12,bump:[13,.010],make:s=>sweep({prof:sup(.15,.15,.45),L:10,c:.05,r:.15,mid:220,M:24,mod:([x,y,z],t)=>{const a=t*Math.PI*[2.6,2.1,1.7][s],q=.6+.16*Math.sin(t*2+s);return[Math.cos(a)*(q+x),y+t*[1.25,1.0,.85][s],Math.sin(a)*(q+x)]}},s)},
+ tikki:{n:9,size:1.12,bump:[9,.045],spots:1,make:s=>sweep({prof:sup(.98,.98,1),L:.52,c:.24,r:.98,mid:3,M:90,rough:.035,freq:6},s)},
+ bites:{n:19,size:1,bump:[11,.05],spots:1,make:s=>sweep({prof:sup(.47,.47,1),L:.94,c:.46,r:.47,M:56,rough:.02,freq:8},s)},
+ hash:{n:8,size:1.12,bump:[7,.07],make:s=>sweep({prof:sup(1.15,.72,.5),L:.42,c:.16,r:.85,mid:3,M:100,rough:.05,freq:9},s)},
+ fingers:{n:11,size:1.05,bump:[12,.05],spots:1,make:s=>sweep({prof:sup(.36,.25,.6),L:2.3,c:.18,r:.3,mid:16,M:56,rough:.018,freq:8},s)},
+};
+const geos={},geo=id=>geos[id]??=[0,1,2].map(SHAPES[id].make);
+
+/* ---------- potato that cooks: frost -> pale -> golden -> brown ---------- */
+const col=h=>new THREE.Color(h);
+function potato(id,uCook){
+  const d=SHAPES[id],m=new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.6,envMap:env,envMapIntensity:.8,clearcoat:.12,clearcoatRoughness:.4});
+  m.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,{uCook,uBump:{value:new THREE.Vector2(...d.bump)},uSpots:{value:d.spots||0},cRaw:{value:col('#f6e6b0')},cGold:{value:col('#ffae22')},cBrown:{value:col('#c4620f')},cSkin:{value:col('#8a5524')},cChar:{value:col('#3d1d0a')}});
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aEdge,aSkin;varying float vEdge,vSkin;varying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vEdge=aEdge;vSkin=aSkin;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+uniform mat3 normalMatrix;uniform float uCook,uSpots;uniform vec2 uBump;uniform vec3 cRaw,cGold,cBrown,cSkin,cChar;varying float vEdge,vSkin;varying vec3 vO;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return n3(p)*.55+n3(p*2.1+7.)*.3+n3(p*4.3+3.)*.15;}`)
+    .replace('#include <color_fragment>',`#include <color_fragment>
+float big=fb(vO*2.6+9.),fin=fb(vO*uBump.x);
+float c=uCook+(big-.5)*.8+(fin-.5)*.3*step(.02,uBump.y)+vEdge*.3-.06;
+vec3 k=mix(cRaw,cGold,smoothstep(.2,.95,c));k=mix(k,cBrown,smoothstep(.95,1.55,c)*.85);k=mix(k,cChar,smoothstep(1.25,1.75,c)*.8);
+k=mix(k,mix(cSkin*1.5,cSkin,clamp(uCook,0.,1.))*(.65+.7*fin),smoothstep(.5,.9,vSkin)*.85);
+float sp=smoothstep(.70,.76,n3(vO*7.+20.))*uSpots;k=mix(k,mix(vec3(.10,.30,.06),vec3(.42,.05,.02),step(.5,n3(vO*2.5))),sp*.65);
+float ice=smoothstep(.36,.62,fin*.55+big*.45)*(1.-smoothstep(.02,.34,uCook));k=mix(k,vec3(.86,.95,1.),ice*.82);
+diffuseColor.rgb=k;`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.78,.44,smoothstep(.1,.8,uCook))+(fin-.5)*.25;')
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{float e=.35/uBump.x;vec3 q=vO*uBump.x;vec3 g=vec3(fb(q+vec3(.35,0,0)),fb(q+vec3(0,.35,0)),fb(q+vec3(0,0,.35)))-fin;
+vec3 gv=normalMatrix*(g/e*uBump.y*1.5);normal=normalize(normal-(gv-normal*dot(gv,normal)));}`);
+  };return m;
+}
+function lights(sc,range=7){
+  const k=new THREE.DirectionalLight('#fff3dc',1.65);k.position.set(-4,8,7);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=5;k.shadow.normalBias=.03;
+  Object.assign(k.shadow.camera,{left:-range,right:range,top:range,bottom:-range,near:1,far:26});
+  const f=new THREE.DirectionalLight('#cfeaff',.7);f.position.set(6,-3,3);sc.add(k,f);
+}
+/* spread pieces evenly through an ellipsoid */
+function scatter(n,[a,b,c],seed){
+  const r=rng(seed),out=[];
+  for(let i=0;i<n;i++){let best,bd=-1;for(let j=0;j<60;j++){let p;do p=[r()*2-1,r()*2-1,r()*2-1];while(p[0]**2+p[1]**2+p[2]**2>1);
+    p=[p[0]*a,p[1]*b,p[2]*c];const d=out.length?Math.min(...out.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1],(p[2]-q[2])*.8))):1;if(d>bd){bd=d;best=p}}out.push(best)}
+  return out;
+}
+
+/* ---------- product pictures, drawn once by the same renderer ---------- */
+const piles={straight:15,crinkle:12,wedges:7,curly:4,tikki:4,bites:9,hash:4,fingers:6};
+function pictures(){
+  const cam=new THREE.PerspectiveCamera(28,1,.1,60);cam.position.set(0,0,14);
+  for(const cv of document.querySelectorAll('canvas[data-shape]')){
+    const id=cv.dataset.shape,box=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(Math.max(300,box.width)*dpr),h=Math.round(Math.max(200,box.height)*dpr);
+    const sc=new THREE.Scene(),g=new THREE.Group(),r=rng(id.length*31+5),mat=potato(id,{value:id==='wedges'?.85:.95});lights(sc,5);
+    const wide=Math.min(1.7,w/h),n=Math.round(piles[id]*(wide>1.25?1.35:1)),flat=['tikki','hash','bites'].includes(id);
+    scatter(n,[1.5*wide,1.35,1.1],id.length*7+3).forEach((p,i)=>{const m=new THREE.Mesh(geo(id)[i%3],mat);m.castShadow=m.receiveShadow=true;m.position.set(...p);
+      flat?m.rotation.set((r()-.5)*1.5,(r()-.5)*1.5,r()*TAU):id==='curly'?m.rotation.set(r()*1.2-.2,r()*3,r()*2-1):m.rotation.set((r()-.5)*1.1,Math.PI/2+(r()-.5)*1.3,(r()-.5)*2.6,'ZYX');g.add(m)});
+    sc.add(g);const b=new THREE.Box3().setFromObject(g),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());g.position.sub(c);
+    cam.aspect=w/h;const t=Math.tan(cam.fov*Math.PI/360);cam.position.z=Math.max(s.y/2/t,s.x/2/t/cam.aspect)*1.0+s.z/2;cam.updateProjectionMatrix();
+    R.setPixelRatio(1);R.setSize(w,h,false);R.render(sc,cam);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(canvas,0,0);mat.dispose();
+  }
+}
+
+/* ---------- hero ---------- */
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,80),root=new THREE.Group(),uCook={value:0};cam.position.z=18;scene.add(root);lights(scene,8);
+let live=[],dirty=true,visible=true,W=0,H=0,last=0;const aim={x:0,y:0},mats={};
+function fill(first){
+  const id=hero.shape.id,d=SHAPES[id],now=performance.now();live.forEach(o=>o.out??=now+o.r*160);
+  const r=rng(id.length*13+id.charCodeAt(0)),mat=mats[id]??=potato(id,uCook);
+  scatter(d.n,[3.3,3.25,1.9],id.length*5+2).forEach((p,i)=>{
+    const m=new THREE.Mesh(geo(id)[i%3],mat);m.castShadow=m.receiveShadow=true;m.scale.setScalar(d.size);
+    m.rotation.set(r()*TAU,r()*TAU,r()*TAU);root.add(m);
+    live.push({m,p,r:r(),in:now+(first?0:220)+r()*520,spin:[(r()-.5)*.22,(r()-.5)*.22,(r()-.5)*.16]});
+  });dirty=true;
+}
+function size(){
+  const h=canvas.parentElement.getBoundingClientRect(),s=stage.getBoundingClientRect();W=h.width;H=h.height;
+  R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+  const u=2*18*Math.tan(cam.fov*Math.PI/360)/H;
+  root.position.set((s.left-h.left+s.width/2-W/2)*u,-(s.top-h.top+s.height/2-H/2)*u,0);
+  root.scale.setScalar(Math.min(s.width,s.height*1.04)*u/8.2);dirty=true;
+}
+function frame(now){
+  requestAnimationFrame(frame);if(!visible||(calm&&!dirty))return;const dt=Math.min(.05,(now-last)/1000||0);last=now;dirty=false;
+  uCook.value+=(hero.cook-uCook.value)*(calm?1:Math.min(1,dt*9));
+  live=live.filter(o=>{
+    let y=o.p[1];
+    if(o.out!=null){const t=Math.max(0,(now-o.out)/1000);y-=calm?99:t*t*26;if(y<-16){root.remove(o.m);return false}}
+    else if(!calm){const t=Math.min(1,Math.max(0,(now-o.in)/900));y+=(1-(1+2.2*(t-1)**3+1.2*(t-1)**2))*13;y+=Math.sin(now/1500+o.r*9)*.07}
+    o.m.position.set(o.p[0],y,o.p[2]);
+    if(!calm){const f=o.out!=null?9:1;o.m.rotation.x+=o.spin[0]*dt*f;o.m.rotation.y+=o.spin[1]*dt*f;o.m.rotation.z+=o.spin[2]*dt*f}
+    return true});
+  if(!calm){root.rotation.y+=(aim.x*.28-root.rotation.y)*.06;root.rotation.x+=(aim.y*.2-root.rotation.x)*.06}
+  R.render(scene,cam);
+}
+pictures();size();fill(true);
+hero.onShape=()=>fill();hero.onCook=()=>dirty=true;
+new ResizeObserver(size).observe(canvas.parentElement);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(canvas);
+canvas.parentElement.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aim.x=e.clientX/W*2-1;aim.y=e.clientY/H*2-1}});
+requestAnimationFrame(frame);autoCook(1100);
+}catch(err){
+  /* No WebGL or no connection to the 3D library: show a photo and keep every control working */
+  console.warn('3D view unavailable:',err);document.documentElement.classList.add('no3d');document.getElementById('gl').hidden=true;
+  document.querySelectorAll('canvas[data-shape]').forEach(c=>c.style.visibility='hidden');autoCook(300);
+}
+</script>
+</body>
+</html>
