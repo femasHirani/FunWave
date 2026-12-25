@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funwave Foods, the cut</title>
+<meta name="claude:search" content="Website for Funwave Foods, a maker and exporter of frozen potato products in Morbi, Gujarat. The first screen is a wall of fourteen vertical photo slices that open as you move across them. Visitors browse products, collect an enquiry list and prepare a quote request. White, minimal and photographic with one red.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Funwave Foods makes and exports frozen French fries, hash browns, patties and potato snacks from Morbi, Gujarat, India.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#231314;--soft:#6b5a5b;--rule:#ddd5d4;--red:#cf1d27;--white:#fff;
+  --pad:clamp(20px,3.4vw,52px);--gap:clamp(88px,11vw,168px);--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+h1,h2{font-weight:450;font-stretch:108%;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(42px,6.7vw,108px);line-height:.94}
+h2{font-size:clamp(36px,4.9vw,76px)}
+h3{font-size:21px;font-weight:550;letter-spacing:-.012em;line-height:1.25}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.contact :focus-visible,.expo :focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.pad{padding-inline:var(--pad)}
+section{padding-top:var(--gap)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--ink);color:#fff;font-weight:550;text-decoration:none;transition:background .2s;white-space:nowrap}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost:hover{background:var(--ink);color:#fff}
+
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:34px;height:76px}
+header img{width:124px;height:auto}
+nav{display:flex;gap:32px;margin-left:auto;align-items:center}
+nav a{text-decoration:none;padding:12px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 9px)/0 1.5px no-repeat;transition:background-size .3s var(--ease)}
+nav a:hover{background-size:100% 1.5px}
+.enq{min-height:46px;padding:0 20px}.enq b{font-weight:550;margin-left:8px;min-width:1.3em;text-align:center}
+#burger{display:none;width:44px;height:44px;place-items:center}
+
+/* first screen: the cut */
+.hero{padding-top:clamp(18px,3.6vh,44px);height:calc(100svh - 76px);min-height:620px;max-height:1080px;display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:1fr minmax(260px,350px);gap:24px 60px;align-items:end;padding-bottom:clamp(22px,3.8vh,42px)}
+.wall{flex:1;min-height:0;display:flex;gap:4px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;container-type:size;outline-offset:-4px}
+.slat{position:relative;flex:1 1 0;overflow:hidden;background:#e9e2e0;transition:flex-basis .65s var(--ease),flex-grow .65s var(--ease)}
+.slat.on{flex:0 0 min(56.17cqh,62cqw)}
+.slat img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;aspect-ratio:337/600;object-fit:cover;transform:translateX(-50%);pointer-events:none}
+.cut .slat{animation:cut .9s var(--ease) backwards;animation-delay:calc(var(--i)*45ms + .1s)}
+.cut .slat{--a:34%;--b:0%}.cut .slat:nth-child(even){--a:0%;--b:34%}.cut .slat:nth-child(3n){--a:16%}
+@keyframes cut{from{clip-path:inset(var(--a) 0 var(--b) 0)}to{clip-path:inset(0)}}
+.cap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto auto;gap:14px 40px;align-items:center;padding-block:20px 22px;min-height:102px}
+.cap h2{font-size:clamp(26px,2.7vw,42px);letter-spacing:-.028em}
+.cap p{color:var(--soft);line-height:1.45}
+.pair{display:flex}
+.pair button{width:50px;height:50px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pair button+button{margin-left:-1.5px}.pair button:hover{background:var(--ink);color:#fff}
+
+/* range */
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 60px;align-items:end}
+.split p{max-width:46ch;color:var(--soft)}
+.range{display:grid;grid-template-columns:repeat(3,1fr);gap:48px clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,76px)}
+.range h3{padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.line{display:grid;grid-template-columns:58px 1fr 44px;gap:18px;align-items:center;width:100%;padding:11px 0;border-bottom:1px solid var(--rule);font-size:19px;letter-spacing:-.01em}
+.line img{width:58px;height:58px;object-fit:cover;object-position:50% 58%}
+.line i{width:36px;height:36px;display:grid;place-items:center;justify-self:end;transition:background .2s,color .2s;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.line:hover i{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.line[aria-pressed=true] i{background:var(--red);color:#fff;box-shadow:none}
+.line path:last-child{transition:opacity .2s}.line[aria-pressed=true] path:last-child{opacity:0}
+
+/* process: five cuts through one journey */
+.way{display:flex;gap:4px;margin-top:clamp(44px,5vw,76px)}
+.way li{flex:1;min-height:clamp(400px,38vw,560px);padding:26px clamp(16px,1.8vw,28px) 28px;display:flex;flex-direction:column}
+.way h3{font-size:clamp(23px,2vw,30px);font-weight:500;letter-spacing:-.025em}
+.way p{margin-top:8px;line-height:1.45;max-width:26ch}
+.way .cold{flex:1.9}
+.deg{margin-bottom:auto;font-size:clamp(64px,8.2vw,132px);font-weight:350;letter-spacing:-.06em;line-height:.86}
+.way li>h3:first-child{margin-top:auto}
+
+/* buyers */
+.who{display:grid;grid-template-columns:1fr 1.18fr;gap:44px clamp(36px,6vw,100px);margin-top:clamp(40px,4.6vw,70px);align-items:stretch}
+.who li button{width:100%;padding:18px 0;border-bottom:1px solid var(--rule);font-size:clamp(24px,2.6vw,40px);letter-spacing:-.028em;line-height:1.15;color:#857576;transition:color .2s,padding .35s var(--ease)}
+.who li button:hover{color:var(--ink)}
+.who li button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);padding-left:0;font-weight:500}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.trio img{width:100%;aspect-ratio:337/540;object-fit:cover}
+.trio figcaption{font-size:15px;padding-top:9px;line-height:1.3}
+.deal{display:flex;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:24px}
+.deal p{max-width:40ch;color:var(--soft);line-height:1.5}
+
+/* expos */
+.expo{margin-top:var(--gap);padding:0;background:var(--ink);color:#fff}
+.stage{position:relative;aspect-ratio:16/8.2;max-height:88svh;width:100%;overflow:hidden;background:#33201f}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.shows{display:grid;grid-template-columns:1.25fr 2fr;gap:24px 60px;padding-block:44px 52px;align-items:start}
+.shows h2{font-size:clamp(30px,3.2vw,50px)}
+.shows ul{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 24px}
+.shows button{width:100%;min-height:64px;padding:14px 0 10px;border-top:1.5px solid #7d6b6b;line-height:1.35;color:#d3c7c6;transition:border-color .3s,color .3s}
+.shows button:hover,.shows button[aria-pressed=true]{color:#fff;border-color:#fff}
+.shows button[aria-pressed=true]{border-top-width:4px;padding-top:11.5px}
+
+/* quality */
+.certs{display:grid;grid-template-columns:repeat(7,1fr);margin-top:clamp(44px,5vw,76px);border-block:1px solid var(--rule)}
+.certs li{padding:30px 14px 22px;text-align:center;font-size:15px}
+.certs li+li{border-left:1px solid var(--rule)}
+.certs img{height:78px;width:100%;object-fit:contain;margin-bottom:20px}
+.said{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,4vw,64px);margin-top:clamp(56px,6vw,96px)}
+.said blockquote{font-size:clamp(20px,1.7vw,25px);line-height:1.36;letter-spacing:-.018em}
+.said figcaption{margin-top:18px;color:var(--soft)}
+
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:36px 60px;padding-bottom:var(--gap)}
+details{border-bottom:1px solid var(--rule)}details:first-child{border-top:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-size:21px;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}summary svg{flex:none}
+details[open] summary path:last-child{opacity:0}
+details p{padding:0 60px 24px 0;max-width:64ch;color:var(--soft)}
+
+/* contact */
+.contact{background:var(--red);color:#fff;display:grid;grid-template-columns:1fr 1.15fr;gap:56px clamp(40px,7vw,120px);padding-block:clamp(72px,8vw,124px)}
+.contact h2{font-size:clamp(44px,6.2vw,98px);line-height:.94}
+.contact dl{margin-top:clamp(36px,5vw,72px);display:grid;gap:20px;max-width:42ch}
+.contact dd.big{font-size:24px;letter-spacing:-.02em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;align-content:start}
+.full{grid-column:1/-1}
+label{display:block;font-size:16px}
+input,select,textarea{display:block;width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:1.5px solid #fff;border-radius:0;background:none;font-size:20px;color:#fff}
+select option{color:var(--ink)}textarea{resize:vertical;min-height:88px}
+textarea::placeholder{color:#ffdedf}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 2.5px #fff}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picked button{min-height:44px;padding:0 14px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:10px}
+.picked button:hover{background:var(--ink);color:#fff}
+.contact .btn:not(.ghost){background:#fff;color:var(--ink)}.contact .btn:not(.ghost):hover{background:var(--ink);color:#fff}
+.err{font-weight:600;min-height:1.6em}
+.ready pre{font:inherit;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0;padding:22px 0;border-block:1.5px solid #fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{background:var(--ink);color:#fff;padding-block:34px;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;align-items:center;font-size:16px}
+footer div{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{padding:10px 0;display:inline-block}
+
+@media(max-width:980px){
+  #burger{display:grid}header{gap:10px}.enq{margin-left:auto}
+  nav{display:none;position:absolute;inset:76px 0 auto;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 28px;border-bottom:1.5px solid var(--ink)}
+  nav.open{display:flex}nav a{font-size:26px;letter-spacing:-.02em;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .cap{grid-template-columns:1fr auto}.cap p{grid-column:1;grid-row:2}.cap .pair{grid-column:2;grid-row:1;justify-self:end}.top{grid-template-columns:1fr 260px;gap:20px 32px}.cap .btn{grid-column:2;grid-row:2}
+  .range{grid-template-columns:1fr 1fr}
+  .who,.shows{grid-template-columns:1fr}
+  .certs{grid-template-columns:repeat(4,1fr)}.certs li:nth-child(5){border-left:0}.certs li:nth-child(n+5){border-top:1px solid var(--rule)}
+}
+@media(max-width:680px){
+  h1{font-size:min(13.4vw,72px)}
+  .hero{min-height:650px;padding-top:20px}
+  .top,.split,.faq,.contact,.said,.range{grid-template-columns:1fr}
+  .top{grid-template-columns:1fr;gap:14px;padding-bottom:22px}
+  .wall,.slat{gap:3px}
+  .cap{gap:12px 16px;padding-block:16px 20px}.cap p{grid-column:1/-1;grid-row:2;min-height:2.9em}.cap .btn{grid-column:1/-1;grid-row:3}
+  .way{flex-direction:column}.way li,.way .cold{flex:none;min-height:150px;padding:22px var(--pad)}.way .cold{min-height:260px}.deg{font-size:92px}
+  .stage{aspect-ratio:4/4.4}.stage img{object-position:35% 50%}
+  .shows ul{grid-template-columns:1fr 1fr}
+  .deal{flex-direction:column;align-items:stretch}
+  .certs{grid-template-columns:1fr 1fr}.certs li{border-left:0!important;border-top:1px solid var(--rule)}.certs li:nth-child(even){border-left:1px solid var(--rule)!important}.certs li:nth-child(-n+2){border-top:0}.certs li:last-child{grid-column:1/-1}
+  form{grid-template-columns:1fr}details p{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#range">Skip to products</a>
+<header class="pad">
+  <a href="#top" aria-label="Funwave home"><img src="img/logo.webp" alt="Funwave" width="2000" height="818"></a>
+  <nav id="nav" aria-label="Main"><a href="#range">Range</a><a href="#process">Process</a><a href="#buyers">Who we supply</a><a href="#expos">Exhibitions</a><a href="#quality">Quality</a></nav>
+  <a class="btn enq" href="#contact">Enquiry<b id="count" hidden></b></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" stroke="currentColor" stroke-width="1.8"><path d="M2 9h22M2 17h22"/></svg></button>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="pad top"><h1>Potato, fourteen ways</h1><p>Frozen fries, hash browns, patties and bites. Made in Morbi, Gujarat, for foodservice, retail and import partners.</p></div>
+  <div class="wall cut" id="wall" role="slider" tabindex="0" aria-label="Browse products" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1"></div>
+  <div class="pad cap"><h2 id="cName"></h2><p id="cText"></p>
+    <button class="btn" id="cAdd" type="button"></button>
+    <div class="pair"><button id="prev" aria-label="Previous product"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11H3M10 4l-7 7 7 7"/></svg></button><button id="next" aria-label="Next product"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11h17M12 4l7 7-7 7"/></svg></button></div></div>
+</div>
+
+<section class="pad" id="range"><div class="split"><h2>The full range</h2><p>Select what you're interested in. Your selection goes into the enquiry form, and we reply with prices, pack sizes and samples.</p></div>
+  <div class="range" id="list"></div></section>
+
+<section id="process"><div class="pad split"><h2>Cold from our plant to your kitchen</h2><p>We work directly with the farmers who grow our potatoes, using practices that protect the crop and paying growers fairly.</p></div>
+  <ol class="way">
+    <li style="background:#d9b98a"><h3>Grown</h3><p>Selected potatoes from partner farms.</p></li>
+    <li style="background:#f1e2ae"><h3>Cut</h3><p>Washed, peeled and cut to shape for each product.</p></li>
+    <li class="cold" style="background:#cfe3ec"><div class="deg">−18°</div><h3>Frozen</h3><p>Frozen fresh at our Morbi plant and stored at −18 °C or below.</p></li>
+    <li style="background:#a9cbda"><h3>Shipped</h3><p>Cold-chain delivery across India and overseas.</p></li>
+    <li style="background:#eab04a"><h3>Fried</h3><p>Straight from the freezer, with no thawing.</p></li>
+  </ol></section>
+
+<section class="pad" id="buyers"><h2>Who we supply</h2>
+  <div class="who"><ul id="whoList"></ul><div id="whoShow" aria-live="polite"></div></div></section>
+
+<section class="expo" id="expos"><div class="stage" id="stage"></div>
+  <div class="pad shows"><h2>Meet us in person</h2><ul id="shows"></ul></div></section>
+
+<section class="pad" id="quality"><div class="split"><h2>Certified, with the paperwork ready</h2><p>Seven certifications covering food safety, halal, export and ethical trade. Copies are available on request.</p></div>
+  <ul class="certs" id="certs"></ul>
+  <div class="said">
+    <figure><blockquote>“They arrive frozen solid, stay fresh until we fry them, and customers love the crispy texture.”</blockquote><figcaption>Gaurav, restaurant owner</figcaption></figure>
+    <figure><blockquote>“Shipping overseas went smoothly. The fries arrived on time and in excellent condition.”</blockquote><figcaption>Wulan, international distributor</figcaption></figure>
+    <figure><blockquote>“Years of consistent quality at competitive prices, and a team that responds quickly.”</blockquote><figcaption>Fatima, grocery store owner</figcaption></figure>
+  </div></section>
+
+<section class="pad faq" id="faq"><h2>Before you order</h2><div id="qs"></div></section>
+
+<section class="pad contact" id="contact">
+  <div><h2>Request a quote</h2>
+    <dl><div><dt>Phone and WhatsApp</dt><dd class="big"><a href="tel:+919426122518">+91 94261 22518</a></dd></div>
+    <div><dt>Email</dt><dd class="big"><a href="mailto:business@funwave.in">business@funwave.in</a></dd></div>
+    <div><dt>Factory</dt><dd>Funwave Foods LLP, Survey No. 164/2P1, 164/2P2, 165/2P2, Morbi–Rajkot Highway, At. Chhatar, Tal. Tankara, Morbi 363650, Gujarat, India</dd></div></dl></div>
+  <div><form id="form" novalidate>
+    <div class="full">Products<div class="picked" id="picked"></div></div>
+    <label>Name<input id="fname" autocomplete="name"></label><label>Company<input id="fcompany" autocomplete="organization"></label>
+    <label>Email<input id="femail" type="email" autocomplete="email"></label>
+    <label>Business<select id="ftype"><option>Restaurant or QSR</option><option>Hotel or caterer</option><option>Retailer or supermarket</option><option>Importer or distributor</option><option>Other</option></select></label>
+    <label class="full">Quantity and destination<textarea id="fmsg" placeholder="2 tonnes a month, delivered to Ahmedabad"></textarea></label>
+    <p class="full err" id="err" role="alert"></p><div class="full"><button class="btn">Prepare enquiry</button></div></form>
+  <div class="ready" id="ready" tabindex="-1" hidden><h3>Your enquiry is ready to send</h3><pre id="msg"></pre><div class="acts"><a class="btn" id="viaWa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="viaMail">Send by email</a><button class="btn ghost" id="copy" type="button">Copy text</button><button class="btn ghost" id="edit" type="button">Edit</button></div></div></div>
+</section>
+</main>
+<footer class="pad"><span>© 2026 Funwave Foods LLP</span><div><a href="https://funwave.in/assets/img/Brochure/Funwave.pdf" target="_blank" rel="noopener">Brochure (PDF)</a><a href="https://wa.me/919426122518" target="_blank" rel="noopener">WhatsApp</a><a href="#top">Back to top</a></div></footer>
+<script src="cut.js"></script>
+</body></html>
